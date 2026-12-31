@@ -2,6 +2,9 @@
 
 set -eu
 
+# Refresh the package metadata and apply updates newer than the base image.
+dnf5 --refresh -y upgrade
+
 # Remove stuff we dont need
 dnf5 -y remove \
   firefox \

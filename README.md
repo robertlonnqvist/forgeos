@@ -13,7 +13,24 @@ Credits to [Universal Blue](https://github.com/ublue-os) for ideas and inspirati
 To switch your machine to your personal GitHub-built image, simply point your deployment target directly to the public
 registry.
 
-### 1. Rebase onto ForgeOS
+### 1. Install the signature trust policy
+
+The trust policy is needed before the initial switch; once rebased, it is managed by the ForgeOS image.
+From a checkout of this repository:
+
+```bash
+sudo install -D -m 0644 system_files/etc/containers/policy.json \
+  /etc/containers/policy.json
+sudo install -D -m 0644 system_files/etc/containers/registries.d/forgeos.yaml \
+  /etc/containers/registries.d/forgeos.yaml
+sudo install -D -m 0644 system_files/etc/pki/containers/forgeos.pub \
+  /etc/pki/containers/forgeos.pub
+```
+
+This policy rejects unsigned images by default and accepts signed ForgeOS images from
+`ghcr.io/robertlonnqvist/forgeos`.
+
+### 2. Rebase onto ForgeOS
 
 ```bash
 # Switch your immutable system to your custom image (no login required for public repos)
@@ -23,7 +40,7 @@ sudo bootc switch ghcr.io/robertlonnqvist/forgeos:latest
 systemctl reboot
 ```
 
-### 2. Post-Installation: Set Up Homebrew
+### 3. Post-Installation: Set Up Homebrew
 
 Because this system is immutable, CLI utilities and developer tools are best managed in user-space via **Homebrew**.
 All required compilation tools (`gcc`, `make`, `glibc-devel`) are pre-baked into your ForgeOS image layer so the
