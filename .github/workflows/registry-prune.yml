@@ -11,7 +11,7 @@ jobs:
       packages: write
     steps:
       - name: Prune GHCR
-        uses: step-security/ghcr-cleanup-action@v1
+        uses: step-security/ghcr-cleanup-action@d44ccd1ff1c436e0b63eade48ea9ffa6f1dcbc42 # v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           keep-n-tagged: 5
